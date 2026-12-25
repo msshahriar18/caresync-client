@@ -12,6 +12,7 @@ import { formatDate, formatMoney, formatTimeRange } from "@/lib/formatters"
 import { notify } from "@/lib/notify"
 import { downloadPrescription } from "@/lib/pdf/prescription"
 import type { Appointment } from "@/lib/types/appointment"
+import { PatientHistory } from "./patient-history"
 import { PrescriptionDialog } from "./prescription-dialog"
 
 export function QueueCard({ appointment }: { appointment: Appointment }) {
@@ -135,6 +136,11 @@ export function QueueCard({ appointment }: { appointment: Appointment }) {
             {appointment.attended ? "Undo attendance" : "Mark attended"}
           </Button>
         ) : null}
+
+        <PatientHistory
+          appointmentId={appointment._id}
+          patientName={appointment.patient?.name || "this patient"}
+        />
 
         {["in-progress", "completed"].includes(appointment.status) ? (
           <PrescriptionDialog appointment={appointment} />
