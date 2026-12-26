@@ -5,8 +5,9 @@ Bangladesh. Patients search verified doctors, book a real consultation slot, pay
 SSLCommerz and keep their prescriptions in one place. Doctors publish their chamber hours and run
 their patient queue. Admins verify doctor licences and watch the platform numbers.
 
-**Live site:** https://your-live-site-link
-**Server repository:** https://github.com/your-username/caresync-server
+**Live site:** https://caresync-client-gold.vercel.app
+**Live API:** https://caresync-server-sigma.vercel.app
+**Server repository:** https://github.com/msshahriar18/caresync-server
 
 ## Test credentials
 
@@ -45,7 +46,7 @@ the MongoDB adapter · Motion · Recharts · jsPDF · Lucide icons · ImgBB uplo
 ## Local setup
 
 ```bash
-git clone https://github.com/your-username/caresync-client.git
+git clone https://github.com/msshahriar18/caresync-client.git
 cd caresync-client
 npm install
 ```
