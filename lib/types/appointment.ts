@@ -33,6 +33,7 @@ export type Appointment = {
   paymentStatus: "paid" | "unpaid"
   attended: boolean
   prescription: Prescription | null
+  hasReview?: boolean
   consultationNote: string
   cancelReason?: string
   createdAt: string

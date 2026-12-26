@@ -37,7 +37,7 @@ export function AppointmentCard({ appointment }: { appointment: Appointment }) {
 
   const canCancel = ["pending", "confirmed"].includes(appointment.status)
   const canPay = appointment.status === "pending" && appointment.paymentStatus === "unpaid"
-  const canReview = appointment.status === "completed"
+  const canReview = appointment.status === "completed" && !appointment.hasReview
 
   const handlePay = async () => {
     setPaying(true)
@@ -158,6 +158,12 @@ export function AppointmentCard({ appointment }: { appointment: Appointment }) {
           <Button size="sm" variant="outline" className="h-9" onClick={() => setReviewOpen(true)}>
             <Star className="size-4" /> Write a review
           </Button>
+        ) : null}
+
+        {appointment.status === "completed" && appointment.hasReview ? (
+          <span className="inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm text-muted-foreground">
+            <Star className="size-4 fill-warning text-warning" /> Review submitted
+          </span>
         ) : null}
 
         {canCancel ? (
