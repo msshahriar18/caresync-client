@@ -7,7 +7,7 @@ import { auth } from "@/lib/auth"
 import { connectDB } from "@/lib/db"
 import { dashboardPath, type UserRole } from "@/lib/types/user"
 
-export const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"
+export const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5001"
 
 const jwtSecret = new TextEncoder().encode(process.env.JWT_SECRET)
 
